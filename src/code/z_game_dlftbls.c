@@ -6,6 +6,7 @@
 #include "title_setup_state.h"
 #include "z_game_dlftbls.h"
 #include "play_state.h"
+#include "z_sfxlist.h"
 
 // Linker symbol declarations (used in the table below)
 #define DEFINE_GAMESTATE(typeName, enumName, name) DECLARE_OVERLAY_SEGMENT(name)

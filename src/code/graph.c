@@ -31,6 +31,7 @@
 #include "audio.h"
 #include "save.h"
 #include "play_state.h"
+#include "z_sfxlist.h"
 
 #define GFXPOOL_HEAD_MAGIC 0x1234
 #define GFXPOOL_TAIL_MAGIC 0x5678
@@ -491,6 +492,12 @@ void Graph_Update(GraphicsContext* gfxCtx, GameState* gameState) {
         CHECK_BTN_ALL(gameState->input[0].cur.button, BTN_L | BTN_R)) {
         gSaveContext.gameMode = GAMEMODE_NORMAL;
         SET_NEXT_GAMESTATE(gameState, MapSelect_Init, MapSelectState);
+        gameState->running = false;
+    }
+
+    if (CHECK_BTN_ALL(gameState->input[0].press.button, BTN_A) &&
+        CHECK_BTN_ALL(gameState->input[0].cur.button, BTN_L | BTN_R)) {
+        SET_NEXT_GAMESTATE(gameState, SFXList_Init, SFXListState);
         gameState->running = false;
     }
 

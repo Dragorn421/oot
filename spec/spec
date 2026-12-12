@@ -512,6 +512,7 @@ beginseg
     after "dmadata"
     align 0x20
 
+    include "$(BUILD_DIR)/src/code/z_sfxlist.o"
 #if PLATFORM_IQUE
     include "*$(BUILD_DIR)/code_bss_1.o"
 #endif
